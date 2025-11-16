@@ -8,7 +8,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Image from "next/image";
 import Link from "next/link";
-import { getPosts } from "@/services/postService";
+import { notFound } from "next/navigation";
+import { getPosts, getPostById } from "@/services/postService";
 
 const articleContent = `# Curabitur sit amet sapien at velit fringilla tincidunt porttitor eget lacus. Sed mauris libero,
 malesuada et venenatis vitae, porta ac enim. Curabitur sit amet sapien at velit fringilla
@@ -45,8 +46,21 @@ elit nisi placerat neque, vitae facilisis massa sapien a mi. Fusce sit amet blan
 const heroImage =
   "https://litetech-assets.s3.us-east-2.amazonaws.com/Image.png";
 
-export default async function PostDetailPage() {
-  const posts = await getPosts(0, 4);
+export default async function PostDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const [post, postsResponse] = await Promise.all([
+    getPostById(params.id),
+    getPosts(0, 4),
+  ]);
+
+  if (!post) {
+    notFound();
+  }
+
+  const posts = postsResponse;
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f5f5f5]">
@@ -54,8 +68,8 @@ export default async function PostDetailPage() {
 
       <section className="relative w-full h-[500px] bg-gradient-to-br from-[#6b4c9a] to-[#4a5f9d]">
         <Image
-          src={heroImage}
-          alt="Your Kid May Already Be Watching AI-Generated Videos on YouTube"
+          src={post.image_url}
+          alt={post.title}
           fill
           className="object-cover"
           priority
@@ -65,21 +79,19 @@ export default async function PostDetailPage() {
           <div className="max-w-[600px] bg-white p-8 rounded-lg">
             <div className="flex items-center gap-3 mb-4">
               <Image
-                src="https://i.pravatar.cc/150?img=33"
-                alt="Mateu Kim"
+                src={post.authorAvatar}
+                alt={post.author}
                 width={40}
                 height={40}
                 className="rounded-full"
               />
               <span className="text-sm font-medium text-gray-700">
-                By Mateu Kim
+                By {post.author}
               </span>
             </div>
-            <h1 className="text-3xl font-bold mb-4 text-black">
-              Your Kid May Already Be Watching AI-Generated Videos on YouTube
-            </h1>
+            <h1 className="text-3xl font-bold mb-4 text-black">{post.title}</h1>
             <div className="flex items-center gap-2 text-sm text-gray-600">
-              <span>⏱ 6 mins read</span>
+              <span>⏱ {post.readTime} read</span>
             </div>
           </div>
         </div>

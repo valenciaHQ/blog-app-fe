@@ -104,6 +104,21 @@ export async function getPosts(offset: number = 0, limit: number = 10) {
   }
 }
 
+export async function getPostById(id: string): Promise<EnhancedPost | null> {
+  try {
+    const response = await axios.get<Post>(`${API_URL}/posts/${id}`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    return enhancePost(response.data);
+  } catch (error) {
+    console.error(`Error fetching post with ID ${id}:`, error);
+    return null;
+  }
+}
+
 export async function createPost(
   title: string,
   image: File,
