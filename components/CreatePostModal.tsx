@@ -3,9 +3,9 @@
 "use client";
 
 import { useState, useRef, ChangeEvent, FormEvent } from "react";
-import { postService } from "@/services/postService";
 import Loader from "./Loader";
 import Button from "./Button";
+import { createPost } from "@/services/postService";
 
 interface CreatePostModalProps {
   isOpen: boolean;
@@ -58,7 +58,7 @@ export default function CreatePostModal({
 
     try {
       // Upload to backend with progress tracking
-      await postService.createPost(title, image, (progressEvent) => {
+      await createPost(title, image, (progressEvent) => {
         const percentCompleted = progressEvent.total
           ? Math.round((progressEvent.loaded * 100) / progressEvent.total)
           : 0;
@@ -126,11 +126,7 @@ export default function CreatePostModal({
                 <br />
                 successfully uploaded!
               </h2>
-              <Button
-                variant="black"
-                size="large"
-                onClick={handleClose}
-              >
+              <Button variant="black" size="large" onClick={handleClose}>
                 Done
               </Button>
             </div>

@@ -1,7 +1,5 @@
 /** @format */
 
-import Button from "./Button";
-
 const tags = [
   "All",
   "Diversity & Inclusion",

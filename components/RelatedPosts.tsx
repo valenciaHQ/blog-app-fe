@@ -3,10 +3,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getPosts } from "@/lib/posts";
 import BlogCard from "./BlogCard";
 import CreatePostModal from "./CreatePostModal";
 import { EnhancedPost } from "@/types/post";
+import { getPosts } from "@/services/postService";
 
 export default function RelatedPosts() {
   const [posts, setPosts] = useState<EnhancedPost[]>([]);

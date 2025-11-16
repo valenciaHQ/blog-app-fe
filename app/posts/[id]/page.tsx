@@ -8,7 +8,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Image from "next/image";
 import Link from "next/link";
-import { getPosts } from "@/lib/posts";
+import { getPosts } from "@/services/postService";
 
 const articleContent = `# Curabitur sit amet sapien at velit fringilla tincidunt porttitor eget lacus. Sed mauris libero,
 malesuada et venenatis vitae, porta ac enim. Curabitur sit amet sapien at velit fringilla
