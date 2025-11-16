@@ -15,7 +15,10 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
   if (variant === "related") {
     return (
       <Link href={`/posts/${post.id}`} className="block group">
-        <article className="rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow">
+        <article
+          data-testid="blog-card"
+          className="rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow"
+        >
           <div className="relative w-full h-[200px]">
             {post.image_url && (
               <Image
@@ -60,6 +63,7 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
   return (
     <Link href={`/posts/${post.id}`} className="block h-full">
       <article
+        data-testid="blog-card"
         className={`rounded-lg overflow-hidden ${bgColor} h-full hover:opacity-90 transition-opacity`}
       >
         <div className={`relative bg-gradient-to-br p-5 ${heightClass}`}>

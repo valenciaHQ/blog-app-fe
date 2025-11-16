@@ -10,8 +10,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "lite-tech - Tech News & Stories",
-  description: "Your source for the latest in tech news and innovation",
+  title: "Lite Tech Blog",
+  description: "Discover the latest tech insights, trends, and innovations. Your source for cutting-edge technology news, tutorials, and expert perspectives.",
 };
 
 export default function RootLayout({
