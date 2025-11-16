@@ -12,11 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const post = await getPostById(params.id);
 
-  if (!post) {
-    return {
-      title: "Post Not Found",
-    };
-  }
+  if (!post) return { title: "Post Not Found" };
 
   const description = `${post.title} - Written by ${post.author}. ${post.readTime} read.`;
 
@@ -60,9 +56,7 @@ export default async function PostDetailPage({
     getPosts(0, 4),
   ]);
 
-  if (!post) {
-    notFound();
-  }
+  if (!post) notFound();
 
   return (
     <DetailPageComponent post={post} mostViewedPosts={postsResponse.data} />

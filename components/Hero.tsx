@@ -19,7 +19,6 @@ export default function Hero({ post, variant = "home" }: HeroProps) {
     );
   }
 
-  // Detail page hero variant
   if (variant === "detail") {
     return (
       <section className="relative w-full h-[500px] bg-gradient-to-br from-[#6b4c9a] to-[#4a5f9d]">
@@ -74,7 +73,6 @@ export default function Hero({ post, variant = "home" }: HeroProps) {
     );
   }
 
-  // Home page hero variant
   return (
     <section className="my-8">
       <div className="mb-4">

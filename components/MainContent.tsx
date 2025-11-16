@@ -22,10 +22,13 @@ export default function MainContent({
   isLoading,
   onLoadMore,
 }: MainContentProps) {
-  const groupedPosts: EnhancedPost[][] = [];
-  for (let i = 0; i < posts.length; i += 3) {
-    groupedPosts.push(posts.slice(i, i + 3));
-  }
+  const groupedPosts = useMemo(() => {
+    const groups: EnhancedPost[][] = [];
+    for (let i = 0; i < posts.length; i += 3) {
+      groups.push(posts.slice(i, i + 3));
+    }
+    return groups;
+  }, [posts]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 my-8 mb-16">

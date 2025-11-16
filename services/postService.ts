@@ -75,21 +75,13 @@ export async function getPosts(offset: number = 0, limit: number = 10) {
   try {
     const response = await axios.get<PaginatedPostsDto>(`${API_URL}/posts`, {
       params: { offset, limit },
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
     });
 
-    // Enhance posts with additional data
     const enhancedPosts = response.data.data.map(enhancePost);
-
-    return {
-      data: enhancedPosts,
-      meta: response.data.meta,
-    };
+    return { data: enhancedPosts, meta: response.data.meta };
   } catch (error) {
     console.error("Error fetching posts:", error);
-    // Return empty response on error
     return {
       data: [],
       meta: {
@@ -107,11 +99,8 @@ export async function getPosts(offset: number = 0, limit: number = 10) {
 export async function getPostById(id: string): Promise<EnhancedPost | null> {
   try {
     const response = await axios.get<Post>(`${API_URL}/posts/${id}`, {
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
     });
-
     return enhancePost(response.data);
   } catch (error) {
     console.error(`Error fetching post with ID ${id}:`, error);
@@ -129,9 +118,7 @@ export async function createPost(
   formData.append("image", image);
 
   const response = await axios.post<Post>(`${API_URL}/posts`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    headers: { "Content-Type": "multipart/form-data" },
     onUploadProgress,
   });
 

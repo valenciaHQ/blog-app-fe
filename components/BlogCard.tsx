@@ -11,7 +11,6 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
-  // Related posts variant - simpler card structure
   if (variant === "related") {
     return (
       <Link href={`/posts/${post.id}`} className="block group">

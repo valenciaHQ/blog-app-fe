@@ -29,6 +29,8 @@ export default function Loader({
     lg: "w-16 h-16",
   };
 
+  if (state === "idle") return null;
+
   // Spinner component for loading state
   if (state === "loading" && variant === "minimal") {
     return (
@@ -41,12 +43,12 @@ export default function Loader({
   }
 
   // Progress bar for uploading/loading with progress
-  if (state === "loading" && progress !== undefined) {
+  if (state === "loading") {
     return (
       <div className="w-full">
         <div className="flex justify-between items-center mb-2">
           <span className="text-sm text-black">
-            {message || `Loading ${progress}%`}
+            {message ?? `Loading ${progress}%`}
           </span>
           {onCancel && (
             <button
@@ -74,7 +76,7 @@ export default function Loader({
       <div className="w-full">
         <div className="flex justify-between items-center mb-2">
           <span className="text-sm text-red-700">
-            {errorMessage || "An error occurred"}
+            {errorMessage ?? "An error occurred"}
           </span>
           {onRetry && (
             <button
@@ -97,7 +99,7 @@ export default function Loader({
       <div className="w-full">
         <div className="flex items-center mb-2">
           <span className="text-sm text-black">
-            {message || "Upload successful"}
+            {message ?? "Upload successful"}
           </span>
           <svg
             className="w-4 h-4 ml-1 text-black"
@@ -118,6 +120,5 @@ export default function Loader({
     );
   }
 
-  // Idle state - return null
   return null;
 }

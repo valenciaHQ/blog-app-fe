@@ -126,8 +126,8 @@ export default function DetailPageComponent({
                   img: ({ node, ...props }) => (
                     <div className="my-8 relative w-full h-[400px]">
                       <Image
-                        src={props.src || ""}
-                        alt={props.alt || "Blog image"}
+                        src={props.src ?? ""}
+                        alt={props.alt ?? "Blog image"}
                         fill
                         className="object-cover rounded-lg"
                         sizes="(max-width: 768px) 100vw, 800px"

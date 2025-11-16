@@ -25,7 +25,9 @@ export default function HomeClient({
   const [posts, setPosts] = useState<EnhancedPost[]>(initialPosts);
   const [selectedTag, setSelectedTag] = useState<string>("All");
   const [hasNextPage, setHasNextPage] = useState(initialHasNextPage);
-  const [nextOffset, setNextOffset] = useState<number | null>(initialNextOffset);
+  const [nextOffset, setNextOffset] = useState<number | null>(
+    initialNextOffset
+  );
   const [isLoading, setIsLoading] = useState(false);
 
   const handlePostCreated = async () => {
@@ -36,9 +38,10 @@ export default function HomeClient({
   };
 
   const handleLoadMore = async () => {
+    if (nextOffset === null) return;
+
     setIsLoading(true);
     try {
-      if (nextOffset === null) return;
       const result = await getPosts(nextOffset, LOAD_MORE_LIMIT);
       setPosts((prevPosts) => [...prevPosts, ...result.data]);
       setHasNextPage(result.meta.hasNextPage);
@@ -54,10 +57,9 @@ export default function HomeClient({
 
   const restOfPosts = useMemo(() => {
     const remainingPosts = posts.slice(1);
-    if (selectedTag === "All") {
-      return remainingPosts;
-    }
-    return remainingPosts.filter((post) => post.tag === selectedTag);
+    return selectedTag === "All"
+      ? remainingPosts
+      : remainingPosts.filter((post) => post.tag === selectedTag);
   }, [posts, selectedTag]);
 
   return (
