@@ -13,7 +13,7 @@ export default function RelatedPosts() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const loadPosts = async () => {
-    const result = await getPosts(1, 3);
+    const result = await getPosts(0, 3);
     setPosts(result.data);
   };
 

@@ -71,10 +71,10 @@ export function enhancePost(post: Post): EnhancedPost {
   };
 }
 
-export async function getPosts(page: number = 0, limit: number = 10) {
+export async function getPosts(offset: number = 0, limit: number = 10) {
   try {
     const response = await axios.get<PaginatedPostsDto>(`${API_URL}/posts`, {
-      params: { page, limit },
+      params: { offset, limit },
       headers: {
         "Content-Type": "application/json",
       },
@@ -82,13 +82,6 @@ export async function getPosts(page: number = 0, limit: number = 10) {
 
     // Enhance posts with additional data
     const enhancedPosts = response.data.data.map(enhancePost);
-
-    // Sort by created_at (newest first)
-    enhancedPosts.sort((a, b) => {
-      const dateA = new Date(a.created_at || 0).getTime();
-      const dateB = new Date(b.created_at || 0).getTime();
-      return dateB - dateA;
-    });
 
     return {
       data: enhancedPosts,
@@ -101,9 +94,9 @@ export async function getPosts(page: number = 0, limit: number = 10) {
       data: [],
       meta: {
         total: 0,
-        page: 0,
+        offset: 0,
         limit: 10,
-        totalPages: 0,
+        nextOffset: null,
         hasNextPage: false,
         hasPreviousPage: false,
       },

@@ -8,41 +8,41 @@ import TagList from "./TagList";
 import MainContent from "./MainContent";
 import Header from "./Header";
 import { EnhancedPost } from "@/types/post";
-import { getPosts } from "@/lib/posts";
-import { INITIAL_PAGE, INITIAL_LIMIT, LOAD_MORE_LIMIT } from "@/app/page";
+import { INITIAL_OFFSET, INITIAL_LIMIT, LOAD_MORE_LIMIT } from "@/app/page";
+import { getPosts } from "@/services/postService";
 
 interface HomeClientProps {
   initialPosts: EnhancedPost[];
   initialHasNextPage: boolean;
-  initialPage: number;
+  initialNextOffset: number | null;
 }
 
 export default function HomeClient({
   initialPosts,
   initialHasNextPage,
-  initialPage,
+  initialNextOffset,
 }: HomeClientProps) {
   const [posts, setPosts] = useState<EnhancedPost[]>(initialPosts);
   const [selectedTag, setSelectedTag] = useState<string>("All");
   const [hasNextPage, setHasNextPage] = useState(initialHasNextPage);
-  const [currentPage, setCurrentPage] = useState(initialPage);
+  const [nextOffset, setNextOffset] = useState<number | null>(initialNextOffset);
   const [isLoading, setIsLoading] = useState(false);
 
   const handlePostCreated = async () => {
-    const result = await getPosts(INITIAL_PAGE, INITIAL_LIMIT);
+    const result = await getPosts(INITIAL_OFFSET, INITIAL_LIMIT);
     setPosts(result.data);
     setHasNextPage(result.meta.hasNextPage);
-    setCurrentPage(INITIAL_PAGE);
+    setNextOffset(result.meta.nextOffset);
   };
 
   const handleLoadMore = async () => {
     setIsLoading(true);
     try {
-      const nextPage = currentPage + 1;
-      const result = await getPosts(nextPage, LOAD_MORE_LIMIT);
+      if (nextOffset === null) return;
+      const result = await getPosts(nextOffset, LOAD_MORE_LIMIT);
       setPosts((prevPosts) => [...prevPosts, ...result.data]);
       setHasNextPage(result.meta.hasNextPage);
-      setCurrentPage(nextPage);
+      setNextOffset(result.meta.nextOffset);
     } catch (error) {
       console.error("Error loading more posts:", error);
     } finally {

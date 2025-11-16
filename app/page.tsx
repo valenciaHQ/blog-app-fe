@@ -1,15 +1,15 @@
 /** @format */
 
 import Footer from "@/components/Footer";
-import { getPosts } from "@/lib/posts";
 import HomeClient from "@/components/HomeClient";
+import { getPosts } from "@/services/postService";
 
-export const INITIAL_PAGE = 1;
+export const INITIAL_OFFSET = 0;
 export const INITIAL_LIMIT = 10;
 export const LOAD_MORE_LIMIT = 3;
 
 export default async function Home() {
-  const result = await getPosts(INITIAL_PAGE, INITIAL_LIMIT);
+  const result = await getPosts(INITIAL_OFFSET, INITIAL_LIMIT);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -17,7 +17,7 @@ export default async function Home() {
         <HomeClient
           initialPosts={result.data}
           initialHasNextPage={result.meta.hasNextPage}
-          initialPage={INITIAL_PAGE}
+          initialNextOffset={result.meta.nextOffset}
         />
       </main>
       <Footer />

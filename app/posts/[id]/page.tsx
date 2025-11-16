@@ -46,7 +46,7 @@ const heroImage =
   "https://litetech-assets.s3.us-east-2.amazonaws.com/Image.png";
 
 export default async function PostDetailPage() {
-  const posts = await getPosts(1, 4);
+  const posts = await getPosts(0, 4);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f5f5f5]">

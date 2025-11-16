@@ -21,9 +21,9 @@ export interface PaginatedPostsDto {
   data: Post[];
   meta: {
     total: number;
-    page: number;
+    offset: number;
     limit: number;
-    totalPages: number;
+    nextOffset: number | null;
     hasNextPage: boolean;
     hasPreviousPage: boolean;
   };
