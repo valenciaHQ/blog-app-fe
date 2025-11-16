@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RelatedPosts from "@/components/RelatedPosts";
 import MostViewed from "@/components/MostViewed";
-import DetailHero from "@/components/DetailHero";
+import Hero from "@/components/Hero";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Image from "next/image";
@@ -57,7 +57,7 @@ export default function DetailPageComponent({
     <div className="flex flex-col min-h-screen bg-[#f5f5f5]">
       <Header />
 
-      <DetailHero post={post} />
+      <Hero post={post} variant="detail" />
 
       <main className="flex-1 max-w-screen-2xl w-full mx-auto px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
