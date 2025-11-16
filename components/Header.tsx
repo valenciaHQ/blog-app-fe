@@ -17,7 +17,7 @@ export default function Header({ onPostCreated }: HeaderProps) {
 
   return (
     <>
-      <header className="bg-black border-b-2 border-[#00d4ff] py-4 sticky top-0 z-50">
+      <header className="bg-black border-b-2 border-litebox-cyan py-4 sticky top-0 z-50">
         <div className="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 cursor-pointer">
             <Image

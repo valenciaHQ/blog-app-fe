@@ -39,7 +39,7 @@ export default function MostViewed({
                 sizes="80px"
               />
             </div>
-            <h3 className="text-sm font-medium leading-snug text-[#8C8C8C] line-clamp-3">
+            <h3 className="text-sm font-medium leading-snug text-litebox-gray line-clamp-3">
               {post.title}
             </h3>
           </div>

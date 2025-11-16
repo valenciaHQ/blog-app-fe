@@ -13,7 +13,7 @@ interface HeroProps {
 export default function Hero({ post, variant = "home" }: HeroProps) {
   if (!post) {
     return (
-      <section className="my-8 relative bg-gradient-to-br from-[#6b4c9a] to-[#4a5f9d] rounded-lg p-12 min-h-[320px] flex items-center justify-center">
+      <section className="my-8 relative bg-gradient-hero rounded-lg p-12 min-h-[320px] flex items-center justify-center">
         <p className="text-white text-lg">No posts available</p>
       </section>
     );
@@ -21,7 +21,7 @@ export default function Hero({ post, variant = "home" }: HeroProps) {
 
   if (variant === "detail") {
     return (
-      <section className="relative w-full h-[500px] bg-gradient-to-br from-[#6b4c9a] to-[#4a5f9d]">
+      <section className="relative w-full h-[500px] bg-gradient-hero">
         <Image
           src={post.image_url}
           alt={post.title}
@@ -52,7 +52,7 @@ export default function Hero({ post, variant = "home" }: HeroProps) {
         </div>
         <Link
           href="/"
-          className="absolute top-8 left-6 flex items-center gap-2 text-white hover:text-[#d4ff00] transition-colors"
+          className="absolute top-8 left-6 flex items-center gap-2 text-white hover-litebox"
         >
           <svg
             className="w-5 h-5"

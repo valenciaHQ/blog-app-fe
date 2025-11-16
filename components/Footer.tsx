@@ -2,7 +2,7 @@
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-[#8b6bb7] to-[#a78bca] py-8 px-6 mt-auto">
+    <footer className="bg-gradient-purple py-8 px-6 mt-auto">
       <div className="max-w-[1400px] mx-auto flex items-center justify-between">
         <div className="flex items-center gap-2 text-xl font-semibold">
           <svg
@@ -14,19 +14,19 @@ export default function Footer() {
           >
             <path
               d="M14 0L15.5 5.5L21 7L15.5 8.5L14 14L12.5 8.5L7 7L12.5 5.5L14 0Z"
-              fill="#d4ff00"
+              fill="#D8F34E"
             />
             <path
               d="M14 14L15.5 19.5L21 21L15.5 22.5L14 28L12.5 22.5L7 21L12.5 19.5L14 14Z"
-              fill="#d4ff00"
+              fill="#D8F34E"
             />
             <path
               d="M0 14L1.5 19.5L7 21L1.5 22.5L0 28L-1.5 22.5L-7 21L-1.5 19.5L0 14Z"
-              fill="#d4ff00"
+              fill="#D8F34E"
             />
             <path
               d="M28 14L26.5 19.5L21 21L26.5 22.5L28 28L29.5 22.5L35 21L29.5 19.5L28 14Z"
-              fill="#d4ff00"
+              fill="#D8F34E"
             />
           </svg>
           <span className="text-white">lite-tech</span>
@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="flex gap-4">
           <a
             href="#"
-            className="text-white hover:text-[#d4ff00] transition-colors"
+            className="text-white hover-litebox"
             aria-label="LinkedIn"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -48,7 +48,7 @@ export default function Footer() {
           </a>
           <a
             href="#"
-            className="text-white hover:text-[#d4ff00] transition-colors"
+            className="text-white hover-litebox"
             aria-label="Facebook"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -57,7 +57,7 @@ export default function Footer() {
           </a>
           <a
             href="#"
-            className="text-white hover:text-[#d4ff00] transition-colors"
+            className="text-white hover-litebox"
             aria-label="X"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

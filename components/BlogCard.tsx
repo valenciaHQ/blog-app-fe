@@ -41,7 +41,7 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
               {post.title}
             </h3>
             <div className="flex justify-between items-center">
-              <span className="font-semibold text-sm text-black group-hover:text-[#d4ff00] transition-colors">
+              <span className="font-semibold text-sm text-black group-hover:text-litebox-green transition-colors">
                 Read →
               </span>
               <span className="text-xs text-black/60">⏱ {post.readTime}</span>
@@ -90,7 +90,7 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
               <h3 className={titleClass}>{post.title}</h3>
               <div className="flex justify-between items-center">
                 <span
-                  className={`font-semibold text-sm hover:text-[#d4ff00] transition-colors ${
+                  className={`font-semibold text-sm hover:text-litebox-green transition-colors ${
                     variant === "hero" ? "text-white" : "text-black"
                   }`}
                 >

@@ -31,7 +31,7 @@ export default function RelatedPosts() {
         <h2 className="text-3xl font-bold text-black">Related posts</h2>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="text-black font-semibold hover:text-[#d4ff00] transition-colors flex items-center gap-2"
+          className="text-black font-semibold hover-litebox flex items-center gap-2"
         >
           New post →
         </button>

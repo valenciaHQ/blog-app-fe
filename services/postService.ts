@@ -6,14 +6,14 @@ import { Post, PaginatedPostsDto, EnhancedPost } from "@/types/post";
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
 
 const tags = [
-  { name: "Tech companies", color: "#d4ff00" },
+  { name: "Tech companies", color: "#D8F34E" },
   { name: "Crypto", color: "#00d4ff" },
   { name: "Security", color: "#ff00d4" },
-  { name: "Global", color: "#d4ff00" },
+  { name: "Global", color: "#D8F34E" },
   { name: "AI & ML", color: "#00ffd4" },
-  { name: "Diversity & Inclusion", color: "#d4ff00" },
+  { name: "Diversity & Inclusion", color: "#D8F34E" },
   { name: "Privacy", color: "#ff6b00" },
-  { name: "Leaks", color: "#d4ff00" },
+  { name: "Leaks", color: "#D8F34E" },
 ];
 
 const authors = [

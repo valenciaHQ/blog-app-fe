@@ -18,7 +18,7 @@ export default function Tag({
 
   return (
     <span
-      className={`inline-block rounded-2xl px-3 py-1 capitalize w-fit font-space-grotesk bg-[#d4ff00]`}
+      className={`inline-block rounded-2xl px-3 py-1 capitalize w-fit font-space-grotesk bg-litebox-green`}
       style={backgroundColor ? { backgroundColor } : undefined}
     >
       <p className={textClasses}>{label}</p>

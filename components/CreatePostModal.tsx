@@ -99,7 +99,7 @@ export default function CreatePostModal({
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <div className="bg-[#d4ff00] rounded-lg w-full max-w-md relative">
+      <div className="bg-litebox-green rounded-lg w-full max-w-md relative">
         <button
           onClick={handleClose}
           className="absolute top-4 right-4 text-black hover:opacity-70 transition-opacity"
