@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --litebox-green: #D8F34E;
+    --white: #FFFFFF;
+    --black: #000000;
+  }
+}
