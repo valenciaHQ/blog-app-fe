@@ -12,7 +12,11 @@ import ErrorBanner from "./ErrorBanner";
 import { EnhancedPost } from "@/types/post";
 import { BackendError } from "@/types/error";
 import { normalizeError } from "@/utils/errorUtils";
-import { INITIAL_OFFSET, INITIAL_LIMIT, LOAD_MORE_LIMIT } from "@/app/page";
+import {
+  INITIAL_OFFSET,
+  INITIAL_LIMIT,
+  LOAD_MORE_LIMIT,
+} from "@/constants/pagination";
 import { getPosts } from "@/services/postService";
 
 interface HomeClientProps {
@@ -53,7 +57,7 @@ export default function HomeClient({
 
     setIsLoading(true);
     setError(null);
-    
+
     try {
       const result = await getPosts(nextOffset, LOAD_MORE_LIMIT);
       setPosts((prevPosts) => [...prevPosts, ...result.data]);

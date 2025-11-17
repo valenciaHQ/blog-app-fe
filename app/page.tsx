@@ -3,10 +3,7 @@
 import Footer from "@/components/Footer";
 import HomeClient from "@/components/HomeClient";
 import { getPosts } from "@/services/postService";
-
-export const INITIAL_OFFSET = 0;
-export const INITIAL_LIMIT = 10;
-export const LOAD_MORE_LIMIT = 3;
+import { INITIAL_OFFSET, INITIAL_LIMIT } from "@/constants/pagination";
 
 export default async function Home() {
   const result = await getPosts(INITIAL_OFFSET, INITIAL_LIMIT);
