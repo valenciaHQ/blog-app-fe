@@ -18,7 +18,7 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
           data-testid="blog-card"
           className="rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow"
         >
-          <div className="relative w-full h-[200px]">
+          <div className="relative w-full h-[200px] bg-gray-100">
             {post.image_url && (
               <Image
                 src={post.image_url}
@@ -26,6 +26,9 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                placeholder="blur"
+                blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="
+                quality={85}
               />
             )}
             <div className="absolute bottom-4 left-4">
@@ -65,15 +68,25 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
         data-testid="blog-card"
         className={`rounded-lg overflow-hidden ${bgColor} h-full hover:opacity-90 transition-opacity`}
       >
-        <div className={`relative bg-gradient-to-br p-5 ${heightClass}`}>
+        <div
+          className={`relative bg-gradient-to-br p-5 ${heightClass} bg-gray-100`}
+        >
           {post.image_url && (
             <Image
               src={post.image_url}
               alt={post.title}
               fill
               className="object-cover"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes={
+                variant === "hero"
+                  ? "100vw"
+                  : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              }
               priority={variant === "hero"}
+              placeholder="blur"
+              blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="
+              quality={variant === "hero" ? 90 : 85}
+              loading={variant === "hero" ? "eager" : "lazy"}
             />
           )}
           <div className="absolute p-5 flex flex-col justify-end max-w-[500px] h-full">

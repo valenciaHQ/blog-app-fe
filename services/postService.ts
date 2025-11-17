@@ -77,6 +77,7 @@ export async function getPosts(offset: number = 0, limit: number = 10) {
       params: { offset, limit },
       headers: { "Content-Type": "application/json" },
     });
+    console.log
 
     const enhancedPosts = response.data.data.map(enhancePost);
     return { data: enhancedPosts, meta: response.data.meta };
