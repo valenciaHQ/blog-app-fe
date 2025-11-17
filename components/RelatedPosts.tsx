@@ -7,6 +7,7 @@ import BlogCard from "./BlogCard";
 import CreatePostModal from "./CreatePostModal";
 import { EnhancedPost } from "@/types/post";
 import { getPosts } from "@/services/postService";
+import Button from "./Button";
 
 export default function RelatedPosts() {
   const [posts, setPosts] = useState<EnhancedPost[]>([]);
@@ -29,12 +30,12 @@ export default function RelatedPosts() {
     <div className="mt-12">
       <div className="flex items-center justify-between mb-8">
         <h2 className="text-3xl font-bold text-black">Related posts</h2>
-        <button
+        <Button
+          className="text-base bg-transparent text-black border-none"
           onClick={() => setIsModalOpen(true)}
-          className="text-black font-semibold hover-litebox flex items-center gap-2"
         >
           New post →
-        </button>
+        </Button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {posts.map((post) => (

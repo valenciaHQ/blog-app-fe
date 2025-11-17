@@ -28,7 +28,7 @@ export default function Header({ onPostCreated }: HeaderProps) {
               priority
             />
           </Link>
-          <Button variant="black" onClick={() => setIsModalOpen(true)}>
+          <Button className='text-base' variant="black" onClick={() => setIsModalOpen(true)}>
             New post →
           </Button>
         </div>
