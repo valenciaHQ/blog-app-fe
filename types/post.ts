@@ -11,7 +11,6 @@ export interface Post {
 
 export interface EnhancedPost extends Post {
   tag: string;
-  tagColor: string;
   readTime: string;
   author: string;
   authorAvatar: string;

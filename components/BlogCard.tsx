@@ -32,15 +32,11 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
               />
             )}
             <div className="absolute bottom-4 left-4">
-              <Tag
-                label={post.tag}
-                backgroundColor={post.tagColor}
-                variant="content"
-              />
+              <Tag label={post.tag} variant="content" />
             </div>
           </div>
           <div className="p-6 bg-white">
-            <h3 className="text-lg font-semibold leading-snug mb-4 text-black line-clamp-2 min-h-[56px]">
+            <h3 className="text-lg font-semibold leading-snug mb-4 text-black line-clamp-2">
               {post.title}
             </h3>
             <div className="flex justify-between items-center">
@@ -58,15 +54,15 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
   const bgColor = variant === "hero" ? "bg-black" : "bg-white";
   const titleClass =
     variant === "hero"
-      ? "text-[41px] font-bold leading-[130%] mb-4 text-white min-h-[50px]"
-      : "text-lg font-semibold leading-snug mb-4 text-black min-h-[50px]";
+      ? "text-lg font-bold leading-[130%] mb-4 text-white"
+      : "text-lg font-semibold leading-snug mb-4 text-black";
   const heightClass = variant === "hero" ? "h-[500px]" : "h-full";
 
   return (
     <Link href={`/posts/${post.id}`} className="block h-full">
       <article
         data-testid="blog-card"
-        className={`rounded-lg overflow-hidden ${bgColor} h-full hover:opacity-90 transition-opacity`}
+        className={`rounded-lg overflow-hidden ${bgColor} hover:opacity-90 transition-opacity h-[380px] lg:h-full`}
       >
         <div
           className={`relative bg-gradient-to-br p-5 ${heightClass} bg-gray-100`}
@@ -92,11 +88,7 @@ export default function BlogCard({ post, variant = "content" }: BlogCardProps) {
           <div className="absolute p-5 flex flex-col justify-end max-w-[500px] h-full">
             <div className={`${bgColor} w-fit pb-3 pt-1`}>
               <div className="pt-6 mx-6 ">
-                <Tag
-                  label={post.tag}
-                  backgroundColor={post.tagColor}
-                  variant={variant}
-                />
+                <Tag label={post.tag} variant={variant} />
               </div>
             </div>
             <div className={`flex flex-col p-6 ${bgColor} mb-6`}>

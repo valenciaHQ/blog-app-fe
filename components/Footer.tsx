@@ -1,42 +1,24 @@
 /** @format */
 
+import Image from "next/image";
+
 export default function Footer() {
   return (
-    <footer className="bg-gradient-purple py-8 px-6 mt-auto">
-      <div className="max-w-[1400px] mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xl font-semibold">
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M14 0L15.5 5.5L21 7L15.5 8.5L14 14L12.5 8.5L7 7L12.5 5.5L14 0Z"
-              fill="#D8F34E"
-            />
-            <path
-              d="M14 14L15.5 19.5L21 21L15.5 22.5L14 28L12.5 22.5L7 21L12.5 19.5L14 14Z"
-              fill="#D8F34E"
-            />
-            <path
-              d="M0 14L1.5 19.5L7 21L1.5 22.5L0 28L-1.5 22.5L-7 21L-1.5 19.5L0 14Z"
-              fill="#D8F34E"
-            />
-            <path
-              d="M28 14L26.5 19.5L21 21L26.5 22.5L28 28L29.5 22.5L35 21L29.5 19.5L28 14Z"
-              fill="#D8F34E"
-            />
-          </svg>
-          <span className="text-white">lite-tech</span>
+    <footer className="p-6 gap-6 w-full bg-gradient-purple py-20 px-20 mt-auto mx-auto flex flex-col items-center lg:items-center justify-center lg:justify-between">
+      <div className="w-full flex flex-col lg:flex-row  justify-center items-center lg:justify-between gap-6 lg:gap-0 ">
+        {/* Logo and name */}
+        <div className="flex items-center text-xl font-semibold mb-4 lg:mb-0 lg:mr-8">
+          <Image
+            src="/img/Logo.svg"
+            alt="lite-tech"
+            width={179}
+            height={28}
+            priority
+          />
         </div>
 
-        <p className="text-sm text-white/90">
-          © Copyright Lite-Tech. All Rights Reserved
-        </p>
-
-        <div className="flex gap-4">
+        {/* Social icons */}
+        <div className="flex gap-6 mb-4 lg:mb-0 lg:mr-8">
           <a
             href="#"
             className="text-white hover-litebox"
@@ -55,17 +37,17 @@ export default function Footer() {
               <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z" />
             </svg>
           </a>
-          <a
-            href="#"
-            className="text-white hover-litebox"
-            aria-label="X"
-          >
+          <a href="#" className="text-white hover-litebox" aria-label="X">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </a>
         </div>
       </div>
+      {/* Copyright */}
+      <p className="text-sm text-white/90 text-center lg:text-start self-center lg:self-start">
+        © Copyright Lite-Tech. All Rights Reserved
+      </p>
     </footer>
   );
 }

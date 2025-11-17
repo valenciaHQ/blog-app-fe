@@ -6,14 +6,14 @@ import { Post, PaginatedPostsDto, EnhancedPost } from "@/types/post";
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
 
 const tags = [
-  { name: "Tech companies", color: "#D8F34E" },
-  { name: "Crypto", color: "#00d4ff" },
-  { name: "Security", color: "#ff00d4" },
-  { name: "Global", color: "#D8F34E" },
-  { name: "AI & ML", color: "#00ffd4" },
-  { name: "Diversity & Inclusion", color: "#D8F34E" },
-  { name: "Privacy", color: "#ff6b00" },
-  { name: "Leaks", color: "#D8F34E" },
+  { name: "Tech companies" },
+  { name: "Crypto" },
+  { name: "Security" },
+  { name: "Global" },
+  { name: "AI & ML" },
+  { name: "Diversity & Inclusion" },
+  { name: "Privacy" },
+  { name: "Leaks" },
 ];
 
 const authors = [
@@ -64,7 +64,6 @@ export function enhancePost(post: Post): EnhancedPost {
   return {
     ...post,
     tag: tag.name,
-    tagColor: tag.color,
     readTime: calculateReadTime(post.title),
     author: author.name,
     authorAvatar: author.avatar,
@@ -77,7 +76,6 @@ export async function getPosts(offset: number = 0, limit: number = 10) {
       params: { offset, limit },
       headers: { "Content-Type": "application/json" },
     });
-    console.log
 
     const enhancedPosts = response.data.data.map(enhancePost);
     return { data: enhancedPosts, meta: response.data.meta };

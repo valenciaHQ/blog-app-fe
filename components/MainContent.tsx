@@ -102,7 +102,7 @@ export default function MainContent({
           </div>
         )}
       </div>
-      <aside className="lg:sticky lg:top-24 h-fit">
+      <aside className="hidden lg:sticky lg:top-24 h-fit">
         <MostViewed posts={posts} />
       </aside>
     </div>
