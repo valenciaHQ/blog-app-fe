@@ -7,7 +7,11 @@ import Hero from "./Hero";
 import TagList from "./TagList";
 import MainContent from "./MainContent";
 import Header from "./Header";
+import ErrorDisplay from "./ErrorDisplay";
+import ErrorBanner from "./ErrorBanner";
 import { EnhancedPost } from "@/types/post";
+import { BackendError } from "@/types/error";
+import { normalizeError } from "@/utils/errorUtils";
 import { INITIAL_OFFSET, INITIAL_LIMIT, LOAD_MORE_LIMIT } from "@/app/page";
 import { getPosts } from "@/services/postService";
 
@@ -29,31 +33,46 @@ export default function HomeClient({
     initialNextOffset
   );
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<BackendError | null>(null);
 
   const handlePostCreated = async () => {
-    const result = await getPosts(INITIAL_OFFSET, INITIAL_LIMIT);
-    setPosts(result.data);
-    setHasNextPage(result.meta.hasNextPage);
-    setNextOffset(result.meta.nextOffset);
+    try {
+      setError(null);
+      const result = await getPosts(INITIAL_OFFSET, INITIAL_LIMIT);
+      setPosts(result.data);
+      setHasNextPage(result.meta.hasNextPage);
+      setNextOffset(result.meta.nextOffset);
+    } catch (err) {
+      console.error("Error refreshing posts:", err);
+      setError(normalizeError(err));
+    }
   };
 
   const handleLoadMore = async () => {
     if (nextOffset === null) return;
 
     setIsLoading(true);
+    setError(null);
+    
     try {
       const result = await getPosts(nextOffset, LOAD_MORE_LIMIT);
       setPosts((prevPosts) => [...prevPosts, ...result.data]);
       setHasNextPage(result.meta.hasNextPage);
       setNextOffset(result.meta.nextOffset);
-    } catch (error) {
-      console.error("Error loading more posts:", error);
+    } catch (err) {
+      console.error("Error loading more posts:", err);
+      setError(normalizeError(err));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const latestPost = posts.length > 0 ? posts[0] : null;
+  const handleRetry = () => {
+    setError(null);
+    handlePostCreated();
+  };
+
+  const latestPost = posts[0] ?? null;
 
   const restOfPosts = useMemo(() => {
     const remainingPosts = posts.slice(1);
@@ -62,11 +81,29 @@ export default function HomeClient({
       : remainingPosts.filter((post) => post.tag === selectedTag);
   }, [posts, selectedTag]);
 
+  if (error && posts.length === 0) {
+    return (
+      <>
+        <Header onPostCreated={handlePostCreated} />
+        <ErrorDisplay
+          error={error}
+          onRetry={handleRetry}
+          className="min-h-[60vh]"
+        />
+      </>
+    );
+  }
+
   return (
     <>
       <Header onPostCreated={handlePostCreated} />
       <Hero post={latestPost} />
       <TagList selectedTag={selectedTag} onTagSelect={setSelectedTag} />
+      {error && (
+        <div className="max-w-screen-2xl w-full mx-auto px-6 py-4">
+          <ErrorBanner error={error} onDismiss={() => setError(null)} />
+        </div>
+      )}
       <MainContent
         posts={restOfPosts}
         hasNextPage={hasNextPage}
